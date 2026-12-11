@@ -1299,7 +1299,7 @@
                   <span class="w-1.5 h-1.5 rounded-full" style="background: var(--cli-green);"></span>
                   <span>今日 <strong id="stat-done-today" class="text-[var(--text-primary)]">0</strong></span>
                 </span>
-                <span id="ascii-progress" class="hidden md:inline opacity-75">[░░░░░░░░░░] 0%</span>
+                <span id="ascii-progress" class="hidden md:inline opacity-75">[----------] 0%</span>
               </div>
             </div>
 
@@ -2936,7 +2936,7 @@
     function buildAsciiBar(ratio) {
       const clamped = Math.max(0, Math.min(1, ratio));
       const filled = Math.round(clamped * 10);
-      return `[${'█'.repeat(filled)}${'░'.repeat(10 - filled)}] ${Math.round(clamped * 100)}%`;
+      return `[${'#'.repeat(filled)}${'-'.repeat(10 - filled)}] ${Math.round(clamped * 100)}%`;
     }
 
     function updateBreadcrumb() {
